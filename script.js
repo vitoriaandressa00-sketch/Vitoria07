@@ -30,19 +30,6 @@ const ORIGENS = {
     link.rel = "noopener";
   });
 
-  /* ---------- Depoimentos ainda não preenchidos ----------
-     Cards com marcadores [ ] ficam escondidos; sem nenhum card real, a seção inteira some. */
-  var reviewsSection = document.querySelector("[data-reviews]");
-  if (reviewsSection) {
-    var cards = reviewsSection.querySelectorAll(".review");
-    var real = 0;
-    cards.forEach(function (card) {
-      if (/\[(DEPOIMENTO|NOME|NEGÓCIO)/.test(card.textContent)) card.hidden = true;
-      else real++;
-    });
-    if (real === 0) reviewsSection.hidden = true;
-  }
-
   /* ---------- Reveal ao rolar ---------- */
   var reveals = document.querySelectorAll(".reveal");
   var credits = document.querySelector(".credits");
